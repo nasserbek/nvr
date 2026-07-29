@@ -13,7 +13,8 @@ import numpy as np
 
 import config
 
-
+FFmpegConnected = False
+FFmpegClear     = False
 class FFmpegReader:
 
     def __init__(self):
@@ -32,7 +33,7 @@ class FFmpegReader:
         self.running = False
 
         self.thread = None
-
+        
     # ----------------------------------------------------
 
     def _start_ffmpeg(self):
@@ -114,16 +115,19 @@ class FFmpegReader:
                     3
 
                 )
-
+                FFmpegConnected = True
+                FFmpegClear     = True
                 with self.lock:
 
                     self.latest_frame = frame.copy()
+               
 
             except Exception:
 
                 print("FFmpeg disconnected. Reconnecting...")
 
                 self._restart_ffmpeg()
+                FFmpegConnected = False
 
                 time.sleep(2)
 
@@ -138,7 +142,7 @@ class FFmpegReader:
                 self.process.kill()
 
         except Exception:
-
+            FFmpegClear     = False
             pass
 
         self.process = None
