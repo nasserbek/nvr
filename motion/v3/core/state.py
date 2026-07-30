@@ -1,16 +1,23 @@
-from dataclasses import dataclass, field
-from typing import Any
-
-
-@dataclass(slots=True)
 class AppState:
-    running: bool = True
 
-    camera_connected: bool = False
-    recording: bool = False
-    person_detected: bool = False
+    def __init__(self):
 
-    frame: Any = None
-    detections: list = field(default_factory=list)
+        self.running = True
 
-    fps: float = 0.0
+        # Current camera frame
+        self.frame = None
+
+        # AI output
+        self.detections = []
+
+        # Current event
+        self.event = None
+
+        # Recording
+        self.recording = False
+
+        # Camera status
+        from v3.camera.camera_state import CameraState
+
+        # Statistics
+        self.fps = 0
