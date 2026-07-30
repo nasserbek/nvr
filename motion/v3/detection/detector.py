@@ -1,11 +1,12 @@
 from v3.core.component import Component
-
+from v3.core.component import Component, ComponentPriority
 from v3.detection.yolo_engine import YOLOEngine
 from v3.detection.filter import DetectionFilter
 from v3.camera.camera_state import CameraState
 
-
 class Detector(Component):
+
+    priority = ComponentPriority.DETECTOR
 
     def __init__(self, state):
 

@@ -1,30 +1,45 @@
+from enum import Enum, IntEnum, auto
+
 from v3.core.status import ComponentStatus
 
 
+class ComponentPriority(IntEnum):
+
+    CAMERA = 100
+
+    DETECTOR = 200
+
+    RECORDER = 300
+
+    NOTIFICATIONS = 400
+
+
 class Component:
+
     """
     Base class for every application component.
     """
 
+    priority = 999
+
     def __init__(self, state):
 
         self.state = state
+
         self.status = ComponentStatus.CREATED
 
     def start(self):
-        """Called once when the application starts."""
 
         self.status = ComponentStatus.RUNNING
 
     def update(self):
-        """Called every iteration of the main loop."""
         pass
 
     def stop(self):
-        """Called before the application exits."""
 
         self.status = ComponentStatus.STOPPED
 
     @property
     def is_running(self):
+
         return self.status == ComponentStatus.RUNNING

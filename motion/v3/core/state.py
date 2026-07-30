@@ -1,6 +1,9 @@
+from v3.core.event_bus import EventBus
+
 class AppState:
 
     def __init__(self):
+
 
         self.running = True
 
@@ -11,8 +14,7 @@ class AppState:
         self.detections = []
 
         # Current event
-        self.event = None
-
+        self.events = EventBus()
         # Recording
         self.recording = False
 

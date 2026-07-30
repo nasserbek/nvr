@@ -1,7 +1,11 @@
-from v3.core.component import Component
+from v3.core.component import Component, ComponentPriority
+
+from v3.camera.events import CameraStateChanged
 
 
 class Recorder(Component):
+
+    priority = ComponentPriority.RECORDER
 
     def __init__(self, state):
 
@@ -13,19 +17,25 @@ class Recorder(Component):
 
         super().start()
 
+        self.state.events.subscribe(
+
+            CameraStateChanged,
+
+            self.on_camera_state_changed,
+
+        )
+
+        print("Recorder started")
+
+    def on_camera_state_changed(self, event):
+
+        print(f"Recorder received {event}")
+
     def update(self):
-
-        event = self.state.event
-
-        if event is None:
-            return
-
-        print(f"Recording because of {event.name}")
-
-        #
-        # Recording code will go here
-        #
+        pass
 
     def stop(self):
 
         super().stop()
+
+        print("Recorder stopped")

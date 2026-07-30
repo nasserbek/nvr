@@ -2,6 +2,9 @@ from v3.camera.ffmpeg_reader import FFmpegReader
 from v3.core.component import Component
 from v3.camera.frame_health import FrameHealthChecker
 from v3.camera.camera_state import CameraState
+from v3.core.component import Component, ComponentPriority
+from v3.camera.events import CameraStateChanged
+from datetime import datetime
 
 
 class Camera(Component):
@@ -10,6 +13,7 @@ class Camera(Component):
 
     Owns the FFmpegReader and provides frames to the application.
     """
+    priority = ComponentPriority.CAMERA
 
     def __init__(self, state):
 
@@ -48,9 +52,29 @@ class Camera(Component):
 
         if state != self.last_state:
 
-            print(f"Camera state -> {state.name}")
+           match state:
 
-            self.last_state = state
+               case CameraState.OFFLINE:
+
+                   print("Camera offline")
+                   self.state.events.publish(
+                       CameraStateChanged(
+                           timestamp=datetime.now(),
+                           source="Camera",
+                           previous=self.last_state,
+                           current=state,
+                       )
+                    )
+
+               case CameraState.ONLINE:
+                   print("Camera online")
+
+               case CameraState.DAMAGED:
+                   print("Camera damaged")
+
+       #     print(f"Camera state -> {state.name}")
+
+           self.last_state = state
 
         self.state.camera_state = state
 
