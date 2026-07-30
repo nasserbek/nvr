@@ -3,6 +3,9 @@ from v3.core.component import Component, ComponentPriority
 from v3.detection.yolo_engine import YOLOEngine
 from v3.detection.filter import DetectionFilter
 from v3.camera.camera_state import CameraState
+from datetime import datetime
+from v3.detection.events import DetectionsCreated
+
 
 class Detector(Component):
 
@@ -41,7 +44,21 @@ class Detector(Component):
 
         detections = self.filter.filter(detections)
 
-        self.state.detections = detections
+#        self.state.detections = detections
+
+        self.state.events.publish(
+
+            DetectionsCreated(
+
+                timestamp=datetime.now(),
+
+                source="Detector",
+
+                detections=detections,
+
+            )
+
+        )
 
     def stop(self):
 

@@ -11,7 +11,7 @@ class AppState:
         self.frame = None
 
         # AI output
-        self.detections = []
+#        self.detections = []
 
         # Current event
         self.events = EventBus()

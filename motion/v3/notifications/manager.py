@@ -1,6 +1,6 @@
 from v3.core.component import Component, ComponentPriority
 from v3.camera.events import CameraStateChanged
-
+from v3.detection.events import DetectionsCreated
 
 class NotificationManager(Component):
 
@@ -21,7 +21,16 @@ class NotificationManager(Component):
             self.on_camera_state_changed,
         )
 
+        self.state.events.subscribe(
+            DetectionsCreated,
+            self.on_camera_state_changed,
+        )
+
         print("Notification Manager started")
+
+    def on_detections_created(self, event):
+
+        print(event)
 
     def on_camera_state_changed(self, event):
         print(event)
