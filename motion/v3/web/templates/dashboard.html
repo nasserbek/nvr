@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+
+    <meta charset="utf-8">
+
+    <title>NVR Dashboard</title>
+    <div id="clock"></div>
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}?v=2">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="title">
+
+        NVR Dashboard
+
+    </div>
+
+    <div class="buttons">
+
+        <button id="recordButton">
+
+            Start Recording
+
+        </button>
+
+        <button>Snapshot</button>
+
+        <button>Settings</button>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <section class="left">
+
+        <div class="panel">
+
+            <div class="panel-title">
+
+                Live Camera
+
+            </div>
+
+            <img id="live"
+                 src="/video">
+
+        </div>
+
+        <div class="panel">
+
+            <div class="panel-title">
+
+                Playback
+
+            </div>
+
+            <video id="player" controls>
+
+            </video>
+
+        </div>
+
+    </section>
+
+
+    <aside class="right">
+
+        <div id="cameraCard" class="status-card"></div>
+
+        <div id="detectorCard" class="status-card"></div>
+
+        <div id="recorderCard" class="status-card"></div>
+
+        <div id="notificationCard" class="status-card"></div>
+
+    </aside>
+</main>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+</body>
+
+</html>

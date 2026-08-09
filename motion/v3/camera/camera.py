@@ -4,6 +4,13 @@ from v3.camera.frame_health import FrameHealthChecker
 from v3.camera.camera_state import CameraState
 from v3.core.component import Component, ComponentPriority
 from v3.camera.events import CameraStateChanged
+from v3.camera.events import (
+
+    CameraStateChanged,
+
+    FrameReady,
+
+)
 from datetime import datetime
 
 
@@ -19,6 +26,25 @@ class Camera(Component):
 
         super().__init__(state)
 
+        #
+        # Camera configuration
+        #
+
+        self.name = "Front Door"
+
+        self.stream_name = "camera1"
+
+        self.camera_rtsp_url = "rtsp://100.108.227.105:8554/av0_0"
+
+        self.stream_name = "camera1"
+
+        self.ai_width = 640
+
+        self.ai_height = 360
+
+        self.ai_fps = 5
+
+
         self.reader = None
         self.frame = None
 
@@ -29,13 +55,28 @@ class Camera(Component):
 
         print("Camera created")
 
+    @property
+    def mediamtx_url(self):
+
+        return (
+
+            f"rtsp://127.0.0.1:8554/"
+
+            f"{self.stream_name}"
+
+        )
+
     def start(self):
 
         super().start()
 
         print("Starting camera")
 
-        self.reader = FFmpegReader()
+        self.reader = FFmpegReader(
+
+            self,
+
+        )
         self.reader.start()
 
     def update(self):
@@ -43,10 +84,26 @@ class Camera(Component):
         if self.reader is None:
             return
 
+
         frame = self.reader.get_frame()
 
+        if frame is None:
+            return
         self.frame = frame
         self.state.frame = frame
+
+        self.state.events.publish(
+
+            FrameReady(
+
+                timestamp=datetime.now(),
+
+                source="Camera",
+
+                frame=frame,
+
+            )
+        )
 
         state = self.health.check(frame)
 
@@ -66,6 +123,8 @@ class Camera(Component):
                        )
                     )
 
+
+
                case CameraState.ONLINE:
                    print("Camera online")
 
@@ -81,7 +140,7 @@ class Camera(Component):
         if frame is None:
             return
 
-        print("Frame received")
+       # print("Frame received")
 
     def stop(self):
 
@@ -93,3 +152,17 @@ class Camera(Component):
         super().stop()
 
         print("Camera stopped")
+
+    def get_status(self):
+
+        return {
+
+            "name": self.name,
+
+            "state": self.state.camera_state.name,
+
+            "stream": self.stream_name,
+
+            "reader": self.reader is not None,
+
+        }

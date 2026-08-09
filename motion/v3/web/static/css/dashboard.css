@@ -1,0 +1,104 @@
+/* ---------- Page ---------- */
+
+body{
+    margin:0;
+    background:#111417;
+    color:#fff;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+/* ---------- Main container ---------- */
+
+.container{
+
+    width:95%;
+
+    max-width:1800px;
+
+    margin:20px auto;
+
+    display:grid;
+
+    grid-template-columns:3fr 1fr;
+
+    gap:20px;
+
+}
+
+/* ---------- Left ---------- */
+
+.left{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+/* ---------- Right ---------- */
+
+.right{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+/* ---------- Panels ---------- */
+
+.panel,
+.status-card{
+
+    background:#1d2127;
+
+    border-radius:12px;
+
+    padding:15px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.45);
+
+}
+
+/* ---------- Titles ---------- */
+
+.panel-title,
+.status-card h2{
+
+    margin-top:0;
+
+    color:#fff;
+
+}
+
+/* ---------- Live ---------- */
+
+#live{
+
+    width:100%;
+
+    display:block;
+
+    border-radius:8px;
+
+    background:#000;
+
+}
+
+/* ---------- Playback ---------- */
+
+#player{
+
+    width:100%;
+
+    display:block;
+
+    border-radius:8px;
+
+    background:#000;
+
+}

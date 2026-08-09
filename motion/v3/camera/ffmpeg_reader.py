@@ -11,16 +11,18 @@ import time
 
 import numpy as np
 
-import config
 
 FFmpegConnected = False
 FFmpegClear     = False
 class FFmpegReader:
 
-    def __init__(self):
+    def __init__(self, camera):
 
-        self.width = config.AI_WIDTH
-        self.height = config.AI_HEIGHT
+        self.camera = camera
+
+        self.width = self.camera.ai_width
+
+        self.height = self.camera.ai_height
 
         self.frame_size = self.width * self.height * 3
 
@@ -40,7 +42,7 @@ class FFmpegReader:
 
         cmd = [
 
-            config.FFMPEG,
+            "ffmpeg",
 
             "-hide_banner",
 
@@ -52,13 +54,15 @@ class FFmpegReader:
 
             "-flags", "low_delay",
 
-            "-i", config.AI_STREAM,
-
+            "-i", self.camera.mediamtx_url,
+  
             "-an",
 
             "-sn",
 
             "-dn",
+
+            "-vf", f"scale={self.width}:{self.height}",
 
             "-pix_fmt", "bgr24",
 
@@ -68,7 +72,7 @@ class FFmpegReader:
 
         ]
 
-        print("Starting FFmpeg...")
+        #print("Starting FFmpeg...")
 
         self.process = subprocess.Popen(
 
@@ -99,6 +103,20 @@ class FFmpegReader:
                 if len(raw) != self.frame_size:
 
                     raise RuntimeError("Incomplete frame")
+
+
+                raw = b""
+
+                while len(raw) < self.frame_size:
+
+                    chunk = self.process.stdout.read(
+                        self.frame_size - len(raw)
+                    )
+
+                    if not chunk:
+                        raise RuntimeError("FFmpeg stream ended")
+
+                    raw += chunk    
 
                 frame = np.frombuffer(
 

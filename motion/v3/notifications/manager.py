@@ -1,6 +1,12 @@
 from v3.core.component import Component, ComponentPriority
+
 from v3.camera.events import CameraStateChanged
-from v3.detection.events import DetectionsCreated
+from v3.session.events import (
+    DetectionSessionStarted,
+    DetectionSessionEnded,
+)
+
+
 
 class NotificationManager(Component):
 
@@ -12,6 +18,7 @@ class NotificationManager(Component):
 
         print("Notification Manager created")
 
+
     def start(self):
 
         super().start()
@@ -21,25 +28,49 @@ class NotificationManager(Component):
             self.on_camera_state_changed,
         )
 
+
         self.state.events.subscribe(
-            DetectionsCreated,
-            self.on_camera_state_changed,
+            DetectionSessionStarted,
+            self.on_session_started,
+        )
+
+        self.state.events.subscribe(
+            DetectionSessionEnded,
+            self.on_session_ended,
         )
 
         print("Notification Manager started")
 
-    def on_detections_created(self, event):
+    def on_session_ended(self, event):
 
-        print(event)
+          print(
+
+             f"NotificationManager: Session "
+
+             f"{event.session.id} ended"
+
+         )
+
 
     def on_camera_state_changed(self, event):
+
         print(event)
+
+
+    def on_session_started(self, event):
+
+        print(
+            f"NotificationManager: Session {event.session.id} started"
+        )
+
+
     def update(self):
+
         pass
+
 
     def stop(self):
 
         super().stop()
 
         print("Notification Manager stopped")
-

@@ -9,6 +9,8 @@ class ComponentPriority(IntEnum):
 
     DETECTOR = 200
 
+    SESSION = 250
+
     RECORDER = 300
 
     NOTIFICATIONS = 400
@@ -43,3 +45,15 @@ class Component:
     def is_running(self):
 
         return self.status == ComponentStatus.RUNNING
+
+    def status(self):
+
+        return {
+
+            "name": self.__class__.__name__,
+
+            "priority": self.priority.name,
+
+            "running": True,
+
+        }

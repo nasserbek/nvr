@@ -36,11 +36,11 @@ class Detector(Component):
         if frame is None:
             return
 
-        print("Detector received frame")
+        #print("Detector received frame")
 
         detections = self.engine.detect(frame)
 
-        print(f"YOLO returned {len(detections)} detections")
+      #  print(f"YOLO returned {len(detections)} detections")
 
         detections = self.filter.filter(detections)
 
@@ -65,3 +65,12 @@ class Detector(Component):
         super().stop()
 
         print("Detector stopped")
+
+    def get_status(self):
+
+
+        return {
+
+            "model": "YOLO11n",
+
+        }

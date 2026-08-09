@@ -1,7 +1,8 @@
 from v3.camera.camera import Camera
 from v3.detection.detector import Detector
-from v3.recording.recorder import Recorder
+from v3.session.manager import DetectionSessionManager
 from v3.notifications.manager import NotificationManager
+from v3.recorder.recorder import Recorder
 
 
 class ApplicationBuilder:
@@ -12,12 +13,27 @@ class ApplicationBuilder:
 
     def build(self):
 
+        camera = Camera(self.state)
+
+        detector = Detector(self.state)
+
+        session = DetectionSessionManager(self.state)
+
+        recorder = Recorder(self.state)
+
+        notifications = NotificationManager(self.state)
+
         components = [
 
-            Camera(self.state),
-            Detector(self.state),
-            Recorder(self.state),
-            NotificationManager(self.state),
+            camera,
+
+            detector,
+
+            session,
+
+            recorder,
+
+            notifications,
 
         ]
 

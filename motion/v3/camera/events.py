@@ -18,3 +18,12 @@ class CameraStateChanged(Event):
             return f"Camera {self.current.name}"
 
         return f"Camera {self.previous.name} → {self.current.name}"
+
+
+
+
+@dataclass(slots=True)
+
+class FrameReady(Event):
+
+    frame: object

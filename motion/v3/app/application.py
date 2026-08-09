@@ -6,9 +6,12 @@ from v3.app.builder import ApplicationBuilder
 
 from v3.camera.camera import Camera
 from v3.detection.detector import Detector
-from v3.recording.recorder import Recorder
+from v3.recorder.recorder import Recorder
 from v3.notifications.manager import NotificationManager
+from threading import Thread
+import logging
 
+from v3.web.app import create_app
 
 class Application:
 
@@ -16,7 +19,16 @@ class Application:
 
         print("Creating Application...")
 
+        logging.getLogger("werkzeug").setLevel(logging.ERROR)
+
         self.state = AppState()
+
+        #
+        # Give the State access to the running application
+        #
+
+        self.state.application = self
+
 
         #
         # Build all application components
@@ -24,6 +36,7 @@ class Application:
         builder = ApplicationBuilder(self.state)
 
         self.components = builder.build()
+        self.web = create_app(self)
 
         #
         # Temporary typed references
@@ -74,11 +87,65 @@ class Application:
 
         print()
 
+    def get_status(self):
+
+        status = {}
+
+        for component in self.components:
+
+            if hasattr(component, "get_status"):
+
+                status[
+
+                    component.__class__.__name__
+
+                ] = component.get_status()
+
+            else:
+
+                status[
+
+                    component.__class__.__name__
+
+                ] = {
+
+                    "status": component.status.name,
+
+                }
+
+        return status
+
+
     def run(self):
 
         print("Starting Application...")
 
+        logging.getLogger("werkzeug").setLevel(logging.ERROR)
+
         try:
+
+            #
+            # Start Flask
+            #
+            Thread(
+
+                target=self.web.run,
+
+                kwargs={
+
+                    "host": "0.0.0.0",
+
+                    "port": 5001,
+
+                    "debug": False,
+
+                    "use_reloader": False,
+
+                },
+
+                daemon=True,
+
+            ).start()
 
             #
             # Start all components
@@ -112,3 +179,7 @@ class Application:
                 component.stop()
 
             print("Application stopped.")
+
+    def toggle_recording(self):
+
+        self.recorder.toggle()
