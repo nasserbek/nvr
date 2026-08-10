@@ -1,0 +1,12 @@
+{
+    "cameras": [
+        {
+            "id": "camera1",
+            "name": "Camera 1",
+            "ip": "192.168.10.125",
+            "rtsp_path": "/1",
+            "mediamtx_path": "camera1",
+            "enabled": true
+        }
+    ]
+}

@@ -5,7 +5,7 @@ from flask import (
     request,
     send_from_directory
 )
-
+import json
 import os
 import shutil
 import subprocess
@@ -22,15 +22,48 @@ app = Flask(__name__)
 # Configuration
 # ----------------------------------------------------
 
-CAMERA_NAME = "camera1"
+# ----------------------------------------------------
+# Dashboard Configuration
+# ----------------------------------------------------
 
-RECORDINGS = Path("/mnt/recordings/camera1")
+CONFIG_FILE = Path("/opt/nvr-dashboard/dashboard_config.json")
+
+
+def load_config():
+    with open(CONFIG_FILE, "r") as f:
+        return json.load(f)
+
+
+CONFIG = load_config()
+
+CAMERAS = CONFIG.get("cameras", [])
+
+if not CAMERAS:
+    raise RuntimeError("No cameras configured")
+
+CAMERA = CAMERAS[0]
+
+CAMERA_ID = CAMERA["id"]
+CAMERA_NAME = CAMERA["name"]
+
+RECORDINGS = Path(
+    CAMERA.get(
+        "recordings",
+        f"/mnt/recordings/{CAMERA_ID}"
+    )
+)
+
+MEDIAMTX_PATH = CAMERA["mediamtx_path"]
 
 MEDIAMTX_API = "http://127.0.0.1:9997/v3/paths/list"
 
 SNAPSHOT_DIR = RECORDINGS / "snapshots"
 
-SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+SNAPSHOT_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
 
 
 # ----------------------------------------------------
@@ -58,7 +91,20 @@ def camera_status():
 
         data = r.json()
 
-        item = data["items"][0]
+        item = None
+
+        for path in data.get("items", []):
+            if path.get("name") == MEDIAMTX_PATH:
+                item = path
+                break
+
+        if item is None:
+            return {
+                "online": False,
+                "video": "-",
+                "audio": "-",
+                "viewers": 0
+            }
 
         tracks = item.get("tracks", [])
 
@@ -171,6 +217,8 @@ def index():
         tailscale=tailscale_ip(),
 
         camera=CAMERA_NAME,
+
+        camera_id=CAMERA_ID,
 
         recordings=recording_list()
 

@@ -25,3 +25,4 @@ motion/snapshots/
 .env
 .env.*
 motion/yolov8n.pt
+dashboard_config.local.json
