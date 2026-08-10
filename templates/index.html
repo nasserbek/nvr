@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Remote Camera NVR</title>
+
+<link rel="stylesheet"
+      href="/static/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+</head>
+
+<body>
+
+<!-- ============================================= -->
+<!-- Top Bar                                       -->
+<!-- ============================================= -->
+
+<header class="topbar">
+
+    <div class="title">
+
+        🎥 Remote Camera NVR
+
+    </div>
+
+    <div class="toolbar">
+
+    <button class="btn play"
+            onclick="playLive()">
+        📺 Live
+    </button>
+
+    <button class="btn"
+            onclick="fullscreenLive()">
+        ⛶ Full Screen
+    </button>
+
+    <button class="btn"
+            onclick="snapshot()">
+        📷 Snapshot
+    </button>
+
+    <button class="btn"
+            onclick="refreshList()">
+        🔄 Refresh
+    </button>
+
+</div>
+</header>
+
+
+<!-- ============================================= -->
+<!-- Live / Playback                               -->
+<!-- ============================================= -->
+
+<div class="players">
+
+    <!-- Live Camera -->
+
+    <div class="panel">
+
+    <div class="panelHeader">
+
+        <div class="panelTitle">
+
+            <span class="liveDot"></span>
+
+            Live Camera
+
+        </div>
+
+        <button
+            class="btn"
+            onclick="fullscreenLive()">
+
+            ⛶ Full Screen
+
+        </button>
+
+    </div>
+
+    <div class="liveContainer">
+
+        <video
+            id="live"
+            autoplay
+            muted
+            playsinline
+            controls>
+        </video>
+
+    </div>
+
+</div>
+
+
+
+
+
+    <!-- Playback -->
+
+    <div class="panel">
+
+        <h2>
+
+            ▶ Playback
+
+        </h2>
+
+        <video
+
+            id="playback"
+
+            controls
+
+            preload="metadata">
+
+        </video>
+
+    </div>
+
+</div>
+<!-- ============================================= -->
+<!-- Camera Information Cards                      -->
+<!-- ============================================= -->
+
+<div class="cards">
+
+    <div class="card">
+
+        <h3>Camera Status</h3>
+
+        <div class="status-line">
+
+            <span id="statusDot" class="offline"></span>
+
+            <span id="statusText">OFFLINE</span>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Video Codec</h3>
+
+        <div id="videoCodec">-</div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Audio Codec</h3>
+
+        <div id="audioCodec">-</div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>Viewers</h3>
+
+        <div id="viewers">0</div>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================= -->
+<!-- Disk Usage                                    -->
+<!-- ============================================= -->
+
+<div class="disk">
+
+    <div class="disk-header">
+
+        <span>💾 Disk Usage</span>
+
+        <span id="diskText">Loading...</span>
+
+    </div>
+
+    <div class="disk-progress">
+
+        <div id="diskBar"></div>
+
+    </div>
+
+</div>
+
+
+<!-- ============================================= -->
+<!-- Recordings                                    -->
+<!-- ============================================= -->
+
+<div class="recordings">
+
+	<div class="recordings-header">
+
+		<button
+			id="deleteSelectedBtn"
+			onclick="deleteSelected()"
+			disabled>
+
+			Delete Selected
+
+		</button>
+
+		<label style="margin-left:20px;">
+			<input type="checkbox" id="selectAll">
+			Select All
+		</label>
+
+	</div>
+
+	<table id="recordings">
+
+	<thead>
+
+	<tr>
+
+		<th></th>
+		<th>Date</th>
+		<th>Duration</th>
+		<th>Size</th>
+		<th>Actions</th>
+
+	</tr>
+
+	</thead>
+
+	<tbody id="recordingsBody">
+	</tbody>
+
+	</table>
+
+</div>
+
+<!-- ============================================= -->
+<!-- JavaScript                                    -->
+<!-- ============================================= -->
+
+<!-- JavaScript -->
+
+<script>
+
+const TAILSCALE_IP = "{{ tailscale }}";
+
+</script>
+
+<script src="/static/dashboard.js"></script>
+
+</body>
+
+</html>
+

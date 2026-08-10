@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Runtime logs
+*.log
+*.err
+
+# Temporary/test files
+*.tmp
+*.temp
+test_*.jpg
+reader_*.jpg
+
+# Generated snapshots
+motion/snapshots/
+
+# Local secrets/config
+.env
+.env.*
+motion/yolov8n.pt
